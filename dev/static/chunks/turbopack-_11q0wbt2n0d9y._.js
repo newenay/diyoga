@@ -1,6 +1,6 @@
 (globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push([
     typeof document === "object" ? document.currentScript : undefined,
-    {"otherChunks":["static/chunks/node_modules_next_dist_compiled_14ibvnakj0v0q._.js","static/chunks/node_modules_next_dist_shared_lib_196_nl_l493zz._.js","static/chunks/node_modules_next_dist_client_16lnmlosr3ca7._.js","static/chunks/node_modules_next_dist_1gdrd03q-xsfc._.js","static/chunks/node_modules_next_app_0yrdk3r5ni6li.js","static/chunks/[next]_entry_page-loader_ts_0z3haqkb6-d3h._.js","static/chunks/node_modules_react-dom_cjs_react-dom-client_development_1nq9a-7w2rk6e.js","static/chunks/node_modules_react-dom_cjs_react-dom_development_0d3scg3xnfy6h.js","static/chunks/node_modules_react-dom_13voigl36lis-._.js","static/chunks/node_modules_10e2-xouig913._.js","static/chunks/[root-of-the-server]__0l4r13lr2xywy._.js"],"runtimeModuleIds":["[project]/node_modules/next/dist/compiled/@next/react-refresh-utils/dist/runtime.js [client] (ecmascript)","[project]/node_modules/next/dist/client/next-dev-turbopack.js [client] (ecmascript)","[hmr-entry]/hmr-entry.js { ENTRY => \"[project]/pages/_app\" }"]}
+    {"otherChunks":["static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js","static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js","static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js","static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js","static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js","static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js","static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js","static/chunks/node_modules_next_dist_client_1165-soo5tfpf._.js","static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js","static/chunks/node_modules_@swc_helpers_cjs_1r9vbqwj2323d._.js"],"runtimeModuleIds":["[project]/node_modules/next/dist/compiled/@next/react-refresh-utils/dist/runtime.js [app-client] (ecmascript)","[project]/node_modules/next/dist/client/app-next-turbopack.js [app-client] (ecmascript)"]}
 ]);
 (() => {
 var chunksToRegister = globalThis["TURBOPACK"];
@@ -10,9 +10,9 @@ if (chunksToRegister === undefined) {
     return;
 }
 
-var CHUNK_BASE_PATH = "/diyoga/_next/";
+var CHUNK_BASE_PATH = "/_next/";
 var RELATIVE_ROOT_PATH = "/ROOT";
-var RUNTIME_PUBLIC_PATH = "/diyoga/_next/";
+var RUNTIME_PUBLIC_PATH = "/_next/";
 const SUPPORT_COMPONENT_CHUNKS = false;
 globalThis["TURBOPACK_CHUNK_UPDATE_LISTENERS"] ||= [];
 var CHUNK_UPDATE_LISTENERS = {
@@ -2611,4 +2611,4 @@ chunkListsToRegister.forEach(registerChunkList);
 })();
 
 
-//# sourceMappingURL=pages__app_0twjh5omoe-83._.js.map
+//# sourceMappingURL=_11q0wbt2n0d9y._.js.map
