@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const indexBase = process.env.PAGES_BASE_PATH;
 
@@ -16,8 +17,16 @@ export default function Home() {
           priority
           unoptimized
         />
-        <div>
-          <p>
+        <div className="text-center mt-8">
+          <Link
+            href="/modal"
+            className="inline-block px-8 py-4 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+          >
+            More
+          </Link>
+        </div>
+        <div className="mt-8">
+          {/* <p>
             Contact:{" "}
             <a
               href="mailto:info@diyoga.com"
@@ -25,13 +34,13 @@ export default function Home() {
             >
               info@diyoga.com
             </a>
-          </p>
+          </p> */}
           <p>
             <span className="yellow-text">
               <small>NODE_ENV: {process.env.NODE_ENV}</small>
             </span>
           </p>
-          <p>
+          {/* <p>
             <span className="yellow-text">
               <small>PAGES_BASE_PATH: {process.env.PAGES_BASE_PATH}</small>
             </span>
@@ -45,7 +54,7 @@ export default function Home() {
             <span className="yellow-text">
               <small>INPUT_PATH: {process.env.INPUT_PATH}</small>
             </span>
-          </p>
+          </p> */}
         </div>
       </main>
     </div>
