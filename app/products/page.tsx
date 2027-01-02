@@ -151,11 +151,11 @@ export default function ProductsPage() {
             >
               <img
                 src="/images/diyoga_temp_logo.png"
-                alt="Diyoga, LLC Development"
+                alt="Diyoga Development"
                 className="h-10 w-10 dark:invert"
               />
               <span className="font-semibold text-zinc-900 dark:text-white">
-                Diyoga, LLC
+                Diyoga
               </span>
             </a>
 
@@ -171,7 +171,7 @@ export default function ProductsPage() {
                 href="/products"
                 className="text-sm font-medium text-blue-600 dark:text-blue-400"
               >
-                My Projects
+                Our Projects
               </a>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function ProductsPage() {
       <main className="flex flex-1 w-full max-w-6xl flex-col mx-auto px-4 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4 text-zinc-900 dark:text-white">
-            My Projects
+            Our Projects
           </h1>
           <p className="text-lg text-zinc-600 dark:text-zinc-400">
             A showcase of my software development work and open source

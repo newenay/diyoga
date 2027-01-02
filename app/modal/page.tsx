@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 
 interface ModalState {
   isOpen: boolean;
-  modalType: "contact" | "about" | null;
+  modalType: "contact" | "about" | "resume" | null;
 }
 
 export default function ModalPage() {
@@ -43,7 +43,7 @@ export default function ModalPage() {
     };
   }, [modalState.isOpen]);
 
-  const openModal = (type: "contact" | "about") => {
+  const openModal = (type: "contact" | "about" | "resume") => {
     setModalState({ isOpen: true, modalType: type });
   };
 
@@ -91,11 +91,11 @@ export default function ModalPage() {
             >
               <img
                 src="/images/diyoga_temp_logo.png"
-                alt="Diyoga, LLC Development"
+                alt="Diyoga Development"
                 className="h-10 w-10 dark:invert"
               />
               <span className="font-semibold text-zinc-900 dark:text-white">
-                Diyoga, LLC
+                Diyoga
               </span>
             </a>
 
@@ -111,7 +111,7 @@ export default function ModalPage() {
                 href="/products"
                 className="text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
               >
-                My Projects
+                Our Projects
               </a>
             </div>
           </div>
@@ -136,13 +136,19 @@ export default function ModalPage() {
             onClick={() => openModal("contact")}
             className="px-8 py-4 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
           >
-            Contact Me
+            Contact Us
           </button>
           <button
             onClick={() => openModal("about")}
             className="px-8 py-4 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
           >
-            About Me
+            About Us
+          </button>
+          <button
+            onClick={() => openModal("resume")}
+            className="px-8 py-4 bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+          >
+            View Resume
           </button>
         </div>
 
@@ -189,7 +195,7 @@ export default function ModalPage() {
               >
                 {modalState.modalType === "contact"
                   ? "Contact Me"
-                  : "About Me"}
+                  : "About Us"}
               </h2>
               <button
                 onClick={closeModal}
@@ -331,11 +337,73 @@ export default function ModalPage() {
                     </form>
                   )}
                 </>
+              ) : modalState.modalType === "resume" ? (
+                <div className="space-y-4">
+                  <p className="text-zinc-600 dark:text-zinc-400">
+                    View my resume to learn more about my experience and
+                    skills.
+                  </p>
+                  <div className="flex flex-col gap-3">
+                    <a
+                      href="/resume.pdf"
+                      download="newell-d-jones_resume.pdf"
+                      className="w-full py-3 px-4 bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 text-white font-semibold rounded-lg transition-colors flex items-center justify-center"
+                    >
+                      <svg
+                        className="w-5 h-5 mr-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                        />
+                      </svg>
+                      Download PDF
+                    </a>
+                    <a
+                      href="/resume.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 px-4 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors flex items-center justify-center"
+                    >
+                      <svg
+                        className="w-5 h-5 mr-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
+                      </svg>
+                      View in New Tab
+                    </a>
+                  </div>
+                  <button
+                    onClick={closeModal}
+                    className="w-full py-3 px-4 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors duration-200"
+                  >
+                    Close
+                  </button>
+                </div>
               ) : (
                 <div className="space-y-4">
                   <p className="text-zinc-600 dark:text-zinc-400">
                     <strong className="text-zinc-900 dark:text-white">
-                      Diyoga, LLC Development
+                      Diyoga
                     </strong>{" "}
                     is dedicated to building innovative software solutions.
                   </p>

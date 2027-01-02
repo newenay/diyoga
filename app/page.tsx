@@ -38,7 +38,7 @@ export default function Home() {
             href="/products"
             className="inline-block px-8 py-4 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
           >
-            View My Projects
+            View Our Projects
           </a>
         </div>
 
