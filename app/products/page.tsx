@@ -21,10 +21,13 @@ interface ModalState {
   product: Product | null;
 }
 
+type Category = "all" | "Equipment" | "Accessories";
+
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<Category>("all");
   const [modalState, setModalState] = useState<ModalState>({
     isOpen: false,
     product: null,
@@ -48,6 +51,14 @@ export default function ProductsPage() {
         setLoading(false);
       });
   }, []);
+
+  // Filter products by selected category
+  const filteredProducts = products.filter((product) => {
+    if (selectedCategory === "all") {
+      return true;
+    }
+    return product.category === selectedCategory;
+  });
 
   // Close modal on Escape key
   useEffect(() => {
@@ -82,6 +93,26 @@ export default function ProductsPage() {
 
   const formatPrice = (price: number) => {
     return `$${price.toFixed(2)}`;
+  };
+
+  const renderCategoryButton = (
+    category: Category,
+    label: string
+  ) => {
+    const isSelected = selectedCategory === category;
+    return (
+      <button
+        key={category}
+        onClick={() => setSelectedCategory(category)}
+        className={`px-4 py-2 font-medium rounded-lg transition-colors ${
+          isSelected
+            ? "bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white"
+            : "bg-white hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-600"
+        }`}
+      >
+        {label}
+      </button>
+    );
   };
 
   if (loading) {
@@ -162,76 +193,79 @@ export default function ProductsPage() {
 
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-2 mb-8">
-          <button
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors"
-          >
-            All Products
-          </button>
-          <button
-            className="px-4 py-2 bg-white hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium rounded-lg transition-colors border border-zinc-300 dark:border-zinc-600"
-          >
-            Equipment
-          </button>
-          <button
-            className="px-4 py-2 bg-white hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium rounded-lg transition-colors border border-zinc-300 dark:border-zinc-600"
-          >
-            Accessories
-          </button>
+          {renderCategoryButton("all", "All Products")}
+          {renderCategoryButton("Equipment", "Equipment")}
+          {renderCategoryButton("Accessories", "Accessories")}
         </div>
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product) => (
-            <div
-              key={product.id}
-              className="bg-white dark:bg-zinc-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
-              onClick={() => openProductModal(product)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  openProductModal(product);
-                }
-              }}
-              aria-label={`View details for ${product.name}`}
-            >
-              {/* Product Image Placeholder */}
-              <div className="h-48 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 flex items-center justify-center">
-                <span className="text-4xl">
-                  {product.category === "Equipment" ? "🧘" : "🧘‍♀️"}
-                </span>
-              </div>
-
-              {/* Product Info */}
-              <div className="p-6">
-                <span className="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide">
-                  {product.category}
-                </span>
-                <h3 className="text-xl font-semibold mt-2 text-zinc-900 dark:text-white">
-                  {product.name}
-                </h3>
-                <p className="text-zinc-600 dark:text-zinc-400 mt-2 text-sm line-clamp-2">
-                  {product.description}
-                </p>
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="text-2xl font-bold text-zinc-900 dark:text-white">
-                    {formatPrice(product.price)}
+          {filteredProducts.length > 0 ? (
+            filteredProducts.map((product) => (
+              <div
+                key={product.id}
+                className="bg-white dark:bg-zinc-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
+                onClick={() => openProductModal(product)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openProductModal(product);
+                  }
+                }}
+                aria-label={`View details for ${product.name}`}
+              >
+                {/* Product Image Placeholder */}
+                <div className="h-48 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 flex items-center justify-center">
+                  <span className="text-4xl">
+                    {product.category === "Equipment" ? "🧘" : "🧘‍♀️"}
                   </span>
-                  <button
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openProductModal(product);
-                    }}
-                  >
-                    View Details
-                  </button>
+                </div>
+
+                {/* Product Info */}
+                <div className="p-6">
+                  <span className="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide">
+                    {product.category}
+                  </span>
+                  <h3 className="text-xl font-semibold mt-2 text-zinc-900 dark:text-white">
+                    {product.name}
+                  </h3>
+                  <p className="text-zinc-600 dark:text-zinc-400 mt-2 text-sm line-clamp-2">
+                    {product.description}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between">
+                    <span className="text-2xl font-bold text-zinc-900 dark:text-white">
+                      {formatPrice(product.price)}
+                    </span>
+                    <button
+                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openProductModal(product);
+                      }}
+                    >
+                      View Details
+                    </button>
+                  </div>
                 </div>
               </div>
+            ))
+          ) : (
+            <div className="col-span-full text-center py-12">
+              <p className="text-zinc-600 dark:text-zinc-400 text-lg">
+                No products found in this category.
+              </p>
             </div>
-          ))}
+          )}
         </div>
+
+        {/* Results count */}
+        {filteredProducts.length > 0 && (
+          <p className="text-center text-zinc-600 dark:text-zinc-400 mt-8">
+            Showing {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
+          </p>
+        )}
       </main>
 
       {/* Product Modal */}
