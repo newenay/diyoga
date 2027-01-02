@@ -2,48 +2,50 @@
 
 import { useState, useEffect } from "react";
 
-interface Product {
+interface Project {
   id: number;
   name: string;
   description: string;
-  price: number;
+  url: string | null;
+  githubUrl: string;
   category: string;
+  status: string;
   image: string;
   features: string[];
 }
 
-interface ProductsData {
-  products: Product[];
+interface ProjectsData {
+  projects: Project[];
 }
 
 interface ModalState {
   isOpen: boolean;
-  product: Product | null;
+  project: Project | null;
 }
 
-type Category = "all" | "Equipment" | "Accessories";
+type Category = "all" | "Frontend" | "Backend";
 
 export default function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<Category>("all");
   const [modalState, setModalState] = useState<ModalState>({
     isOpen: false,
-    product: null,
+    project: null,
   });
 
-  // Fetch products from JSON file
+  // Fetch projects from JSON file
   useEffect(() => {
     fetch("/products.json")
       .then((res) => {
         if (!res.ok) {
-          throw new Error("Failed to load products");
+          throw new Error("Failed to load projects");
         }
-        return res.json() as Promise<ProductsData>;
+        return res.json() as Promise<ProjectsData>;
       })
       .then((data) => {
-        setProducts(data.products);
+        setProjects(data.projects);
         setLoading(false);
       })
       .catch((err) => {
@@ -52,12 +54,12 @@ export default function ProductsPage() {
       });
   }, []);
 
-  // Filter products by selected category
-  const filteredProducts = products.filter((product) => {
+  // Filter projects by selected category
+  const filteredProjects = projects.filter((project) => {
     if (selectedCategory === "all") {
       return true;
     }
-    return product.category === selectedCategory;
+    return project.category === selectedCategory;
   });
 
   // Close modal on Escape key
@@ -83,16 +85,12 @@ export default function ProductsPage() {
     };
   }, [modalState.isOpen]);
 
-  const openProductModal = (product: Product) => {
-    setModalState({ isOpen: true, product });
+  const openProjectModal = (project: Project) => {
+    setModalState({ isOpen: true, project });
   };
 
   const closeModal = () => {
-    setModalState({ isOpen: false, product: null });
-  };
-
-  const formatPrice = (price: number) => {
-    return `$${price.toFixed(2)}`;
+    setModalState({ isOpen: false, project: null });
   };
 
   const renderCategoryButton = (
@@ -120,7 +118,7 @@ export default function ProductsPage() {
       <div className="flex flex-col flex-1 min-h-screen bg-zinc-50 font-sans dark:bg-black">
         <main className="flex flex-1 w-full max-w-4xl flex-col mx-auto px-4 py-16">
           <div className="text-center">
-            <p className="text-zinc-600 dark:text-zinc-400">Loading products...</p>
+            <p className="text-zinc-600 dark:text-zinc-400">Loading projects...</p>
           </div>
         </main>
       </div>
@@ -153,11 +151,11 @@ export default function ProductsPage() {
             >
               <img
                 src="/images/diyoga_temp_logo.png"
-                alt="Diyoga Logo"
+                alt="Diyoga, LLC Development"
                 className="h-10 w-10 dark:invert"
               />
               <span className="font-semibold text-zinc-900 dark:text-white">
-                Diyoga
+                Diyoga, LLC
               </span>
             </a>
 
@@ -173,76 +171,98 @@ export default function ProductsPage() {
                 href="/products"
                 className="text-sm font-medium text-blue-600 dark:text-blue-400"
               >
-                Products
+                My Projects
               </a>
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Products Grid */}
+      {/* Projects Grid */}
       <main className="flex flex-1 w-full max-w-6xl flex-col mx-auto px-4 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4 text-zinc-900 dark:text-white">
-            Our Products
+            My Projects
           </h1>
           <p className="text-lg text-zinc-600 dark:text-zinc-400">
-            Discover our collection of premium yoga and meditation accessories
+            A showcase of my software development work and open source
+            projects.
           </p>
         </div>
 
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {renderCategoryButton("all", "All Products")}
-          {renderCategoryButton("Equipment", "Equipment")}
-          {renderCategoryButton("Accessories", "Accessories")}
+          {renderCategoryButton("all", "All Projects")}
+          {renderCategoryButton("Frontend", "Frontend")}
+          {renderCategoryButton("Backend", "Backend")}
         </div>
 
-        {/* Products Grid */}
+        {/* Projects Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProducts.length > 0 ? (
-            filteredProducts.map((product) => (
+          {filteredProjects.length > 0 ? (
+            filteredProjects.map((project) => (
               <div
-                key={product.id}
-                className="bg-white dark:bg-zinc-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
-                onClick={() => openProductModal(product)}
+                key={project.id}
+                className="bg-white dark:bg-zinc-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer flex flex-col"
+                onClick={() => openProjectModal(project)}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    openProductModal(product);
+                    openProjectModal(project);
                   }
                 }}
-                aria-label={`View details for ${product.name}`}
+                aria-label={`View details for ${project.name}`}
               >
-                {/* Product Image Placeholder */}
-                <div className="h-48 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 flex items-center justify-center">
-                  <span className="text-4xl">
-                    {product.category === "Equipment" ? "🧘" : "🧘‍♀️"}
-                  </span>
+                {/* Project Image Placeholder */}
+                <div className="h-40 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 flex items-center justify-center">
+                  {project.category === "Frontend" ? (
+                    <span className="text-5xl">⚛️</span>
+                  ) : (
+                    <span className="text-5xl">☕</span>
+                  )}
                 </div>
 
-                {/* Product Info */}
-                <div className="p-6">
-                  <span className="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide">
-                    {product.category}
-                  </span>
-                  <h3 className="text-xl font-semibold mt-2 text-zinc-900 dark:text-white">
-                    {product.name}
+                {/* Project Info */}
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide">
+                      {project.category}
+                    </span>
+                    <span
+                      className={`text-xs font-medium px-2 py-1 rounded-full ${
+                        project.status === "Deployed"
+                          ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                          : "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400"
+                      }`}
+                    >
+                      {project.status === "Deployed" ? "✓ Deployed" : "In Dev"}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-semibold text-zinc-900 dark:text-white">
+                    {project.name}
                   </h3>
-                  <p className="text-zinc-600 dark:text-zinc-400 mt-2 text-sm line-clamp-2">
-                    {product.description}
+                  <p className="text-zinc-600 dark:text-zinc-400 mt-2 text-sm flex-1">
+                    {project.description}
                   </p>
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="text-2xl font-bold text-zinc-900 dark:text-white">
-                      {formatPrice(product.price)}
-                    </span>
+                    <a
+                      href={project.url || "#"}
+                      target={project.url ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+                      onClick={(e) => {
+                        if (!project.url) e.preventDefault();
+                      }}
+                    >
+                      {project.url ? "Visit Site →" : "View on GitHub →"}
+                    </a>
                     <button
                       className="px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors"
                       onClick={(e) => {
                         e.stopPropagation();
-                        openProductModal(product);
+                        openProjectModal(project);
                       }}
                     >
                       View Details
@@ -254,22 +274,23 @@ export default function ProductsPage() {
           ) : (
             <div className="col-span-full text-center py-12">
               <p className="text-zinc-600 dark:text-zinc-400 text-lg">
-                No products found in this category.
+                No projects found in this category.
               </p>
             </div>
           )}
         </div>
 
         {/* Results count */}
-        {filteredProducts.length > 0 && (
+        {filteredProjects.length > 0 && (
           <p className="text-center text-zinc-600 dark:text-zinc-400 mt-8">
-            Showing {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
+            Showing {filteredProjects.length}{" "}
+            {filteredProjects.length === 1 ? "project" : "projects"}
           </p>
         )}
       </main>
 
-      {/* Product Modal */}
-      {modalState.isOpen && modalState.product && (
+      {/* Project Modal */}
+      {modalState.isOpen && modalState.project && (
         <>
           {/* Backdrop */}
           <div
@@ -291,12 +312,12 @@ export default function ProductsPage() {
             >
               {/* Modal Header */}
               <div className="relative">
-                <div className="h-40 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 flex items-center justify-center">
-                  <span className="text-6xl">
-                    {modalState.product.category === "Equipment"
-                      ? "🧘"
-                      : "🧘‍♀️"}
-                  </span>
+                <div className="h-32 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 flex items-center justify-center">
+                  {modalState.project.category === "Frontend" ? (
+                    <span className="text-6xl">⚛️</span>
+                  ) : (
+                    <span className="text-6xl">☕</span>
+                  )}
                 </div>
                 <button
                   onClick={closeModal}
@@ -321,20 +342,30 @@ export default function ProductsPage() {
 
               {/* Modal Content */}
               <div className="p-6">
-                <span className="text-sm font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide">
-                  {modalState.product.category}
-                </span>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-sm font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide">
+                    {modalState.project.category}
+                  </span>
+                  <span
+                    className={`text-xs font-medium px-2 py-1 rounded-full ${
+                      modalState.project.status === "Deployed"
+                        ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                        : "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400"
+                    }`}
+                  >
+                    {modalState.project.status === "Deployed"
+                      ? "✓ Deployed"
+                      : "In Development"}
+                  </span>
+                </div>
                 <h2
                   id="modal-title"
                   className="text-2xl font-bold mt-1 text-zinc-900 dark:text-white"
                 >
-                  {modalState.product.name}
+                  {modalState.project.name}
                 </h2>
-                <p className="text-3xl font-bold mt-2 text-zinc-900 dark:text-white">
-                  {formatPrice(modalState.product.price)}
-                </p>
                 <p className="text-zinc-600 dark:text-zinc-400 mt-4">
-                  {modalState.product.description}
+                  {modalState.project.description}
                 </p>
 
                 <div className="mt-6">
@@ -342,7 +373,7 @@ export default function ProductsPage() {
                     Features
                   </h3>
                   <ul className="space-y-2">
-                    {modalState.product.features.map((feature, index) => (
+                    {modalState.project.features.map((feature, index) => (
                       <li
                         key={index}
                         className="flex items-start text-zinc-600 dark:text-zinc-400"
@@ -367,20 +398,38 @@ export default function ProductsPage() {
                 </div>
 
                 <div className="mt-8 flex gap-4">
-                  <button
-                    className="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors"
-                    onClick={() => {
-                      alert(`Added ${modalState.product.name} to cart!`);
-                    }}
+                  {modalState.project.url ? (
+                    <a
+                      href={modalState.project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors text-center"
+                    >
+                      Visit Site
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="flex-1 px-6 py-3 bg-blue-300 dark:bg-blue-700 text-white font-semibold rounded-lg transition-colors text-center cursor-not-allowed"
+                    >
+                      Coming Soon
+                    </button>
+                  )}
+                  <a
+                    href={modalState.project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors flex items-center justify-center"
                   >
-                    Add to Cart
-                  </button>
-                  <button
-                    onClick={closeModal}
-                    className="px-6 py-3 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors"
-                  >
-                    Close
-                  </button>
+                    <svg
+                      className="w-5 h-5 mr-2"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.986-.399 3.003-.404 1.019.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.699.242 2.871.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                    GitHub
+                  </a>
                 </div>
               </div>
             </div>

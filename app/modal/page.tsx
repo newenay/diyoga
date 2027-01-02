@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 
 interface ModalState {
   isOpen: boolean;
@@ -92,11 +91,11 @@ export default function ModalPage() {
             >
               <img
                 src="/images/diyoga_temp_logo.png"
-                alt="Diyoga Logo"
+                alt="Diyoga, LLC Development"
                 className="h-10 w-10 dark:invert"
               />
               <span className="font-semibold text-zinc-900 dark:text-white">
-                Diyoga
+                Diyoga, LLC
               </span>
             </a>
 
@@ -112,7 +111,7 @@ export default function ModalPage() {
                 href="/products"
                 className="text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
               >
-                Products
+                My Projects
               </a>
             </div>
           </div>
@@ -123,11 +122,11 @@ export default function ModalPage() {
       <main className="flex flex-1 w-full max-w-4xl flex-col mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4 text-zinc-900 dark:text-white">
-            Get in Touch
+            About & Contact
           </h1>
           <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8">
-            We would love to hear from you. Click the buttons below to open
-            modals.
+            Welcome to my software development showcase. Click the buttons below
+            to learn more or get in touch.
           </p>
         </div>
 
@@ -137,20 +136,20 @@ export default function ModalPage() {
             onClick={() => openModal("contact")}
             className="px-8 py-4 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
           >
-            Contact Us
+            Contact Me
           </button>
           <button
             onClick={() => openModal("about")}
             className="px-8 py-4 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
           >
-            About Diyoga
+            About Me
           </button>
         </div>
 
         {/* Quick Links */}
         <div className="text-center">
           <p className="text-zinc-600 dark:text-zinc-400 mb-2">
-            Or email us directly:
+            Or email me directly:
           </p>
           <a
             href="mailto:info@diyoga.com"
@@ -189,8 +188,8 @@ export default function ModalPage() {
                 className="text-xl font-semibold text-zinc-900 dark:text-white"
               >
                 {modalState.modalType === "contact"
-                  ? "Contact Us"
-                  : "About Diyoga"}
+                  ? "Contact Me"
+                  : "About Me"}
               </h2>
               <button
                 onClick={closeModal}
@@ -238,8 +237,7 @@ export default function ModalPage() {
                         Message Sent!
                       </p>
                       <p className="text-zinc-600 dark:text-zinc-400 mt-2">
-                        Thank you for reaching out. We will get back to you
-                        soon.
+                        Thank you for reaching out. I will get back to you soon.
                       </p>
                     </div>
                   ) : (
@@ -295,7 +293,7 @@ export default function ModalPage() {
                           required
                           rows={4}
                           className="w-full px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white transition-colors resize-none"
-                          placeholder="How can we help you?"
+                          placeholder="How can I help you?"
                         />
                       </div>
                       <button
@@ -337,18 +335,18 @@ export default function ModalPage() {
                 <div className="space-y-4">
                   <p className="text-zinc-600 dark:text-zinc-400">
                     <strong className="text-zinc-900 dark:text-white">
-                      Diyoga, LLC
+                      Diyoga, LLC Development
                     </strong>{" "}
-                    is dedicated to providing innovative solutions for your
-                    digital needs.
+                    is dedicated to building innovative software solutions.
                   </p>
                   <p className="text-zinc-600 dark:text-zinc-400">
-                    We believe in the power of simplicity and accessibility,
-                    helping you create meaningful experiences.
+                    I specialize in web development, focusing on modern frameworks
+                    like React, Next.js, and Java-based solutions. This showcase
+                    website demonstrates my work and projects.
                   </p>
                   <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
                     <p className="text-sm text-zinc-500 dark:text-zinc-500">
-                      Contact us at{" "}
+                      Reach out at{" "}
                       <a
                         href="mailto:info@diyoga.com"
                         className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
