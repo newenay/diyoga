@@ -1,5 +1,6 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
 
 const indexBase = process.env.PAGES_BASE_PATH;
 
@@ -7,34 +8,41 @@ export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-32 px-16 bg-white dark:bg-black">
-        <Image
-          className="dark:invert"
-          // src={`${indexBase}/images/diyoga_temp_logo.png`}
-          src={"/images/diyoga_temp_logo.png"}
-          alt="diyoga logo"
-          width={500}
-          height={500}
-          priority
-          unoptimized
-        />
-        <div className="text-center mt-8">
-          <Link
+        <a
+          href="/"
+          className="flex items-center space-x-4 hover:opacity-80 transition-opacity focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-lg p-2"
+          aria-label="Go to home page"
+        >
+          <Image
+            className="dark:invert"
+            src="/images/diyoga_temp_logo.png"
+            alt="Diyoga Logo"
+            width={400}
+            height={400}
+            priority
+            unoptimized
+          />
+        </a>
+
+        <div className="mt-8">
+          <a
             href="/modal"
             className="inline-block px-8 py-4 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
           >
-            More
-          </Link>
+            About & Contact
+          </a>
         </div>
+
         <div className="mt-8">
-          {/* <p>
-            Contact:{" "}
-            <a
-              href="mailto:info@diyoga.com"
-              className="text-lg hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              info@diyoga.com
-            </a>
-          </p> */}
+          <a
+            href="/products"
+            className="inline-block px-8 py-4 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-900 dark:text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+          >
+            View Products
+          </a>
+        </div>
+
+        <div className="mt-8">
           <p>
             <span className="yellow-text">
               <small>NODE_ENV: {process.env.NODE_ENV}</small>

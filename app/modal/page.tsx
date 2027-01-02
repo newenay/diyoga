@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 interface ModalState {
   isOpen: boolean;
@@ -20,7 +20,6 @@ export default function ModalPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const router = useRouter();
 
   // Close modal on Escape key
   useEffect(() => {
@@ -81,6 +80,45 @@ export default function ModalPage() {
 
   return (
     <div className="flex flex-col flex-1 min-h-screen bg-zinc-50 font-sans dark:bg-black">
+      {/* Navigation Menu */}
+      <nav className="bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo - clickable to go home */}
+            <a
+              href="/"
+              className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+              aria-label="Go to home page"
+            >
+              <img
+                src="/images/diyoga_temp_logo.png"
+                alt="Diyoga Logo"
+                className="h-10 w-10 dark:invert"
+              />
+              <span className="font-semibold text-zinc-900 dark:text-white">
+                Diyoga
+              </span>
+            </a>
+
+            {/* Navigation Links */}
+            <div className="flex items-center space-x-6">
+              <a
+                href="/modal"
+                className="text-sm font-medium text-blue-600 dark:text-blue-400"
+              >
+                About & Contact
+              </a>
+              <a
+                href="/products"
+                className="text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
+              >
+                Products
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
       {/* Main Content */}
       <main className="flex flex-1 w-full max-w-4xl flex-col mx-auto px-4 py-16">
         <div className="text-center mb-12">

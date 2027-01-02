@@ -1,0 +1,58 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Yoga Mat Premium",
+      "description": "High-quality eco-friendly yoga mat with superior grip and cushioning.",
+      "price": 89.99,
+      "category": "Equipment",
+      "image": "/images/yoga-mat.png",
+      "features": ["Non-slip surface", "Eco-friendly materials", "6mm thickness", "Includes carrying strap"]
+    },
+    {
+      "id": 2,
+      "name": "Meditation Cushion",
+      "description": "Comfortable meditation cushion for proper posture during practice.",
+      "price": 59.99,
+      "category": "Accessories",
+      "image": "/images/meditation-cushion.png",
+      "features": ["Buckwheat hull filling", "Removable cover", "Circular design", "Portable"]
+    },
+    {
+      "id": 3,
+      "name": "Yoga Block Set",
+      "description": "Set of 2 high-density foam blocks for support and alignment.",
+      "price": 34.99,
+      "category": "Equipment",
+      "image": "/images/yoga-blocks.png",
+      "features": ["Lightweight foam", "Non-slip texture", "Set of 2", "Various sizes"]
+    },
+    {
+      "id": 4,
+      "name": "Yoga Strap",
+      "description": "Durable cotton strap for deepening stretches and improving flexibility.",
+      "price": 19.99,
+      "category": "Accessories",
+      "image": "/images/yoga-strap.png",
+      "features": ["100% cotton", "Metal D-rings", "8 feet long", "4 color options"]
+    },
+    {
+      "id": 5,
+      "name": "Yoga Wheel",
+      "description": "Helps improve flexibility, strength, and posture through targeted practice.",
+      "price": 49.99,
+      "category": "Equipment",
+      "image": "/images/yoga-wheel.png",
+      "features": ["360-degree rotation", "Extra wide", "Non-slip surface", "Supports up to 440 lbs"]
+    },
+    {
+      "id": 6,
+      "name": "Yoga Bolster",
+      "description": "Rectangular support cushion for restorative yoga and meditation.",
+      "price": 79.99,
+      "category": "Accessories",
+      "image": "/images/yoga-bolster.png",
+      "features": ["Firm support", "Removable cover", "Versatile use", "Premium quality"]
+    }
+  ]
+}
